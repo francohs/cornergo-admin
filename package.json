@@ -29,7 +29,10 @@
     "autoprefixer": "^10.4.15"
   },
   "resolutions": {
-    "postcss": "^8.5.18"
+    "postcss": "^8.5.18",
+    "ws": "^8.21.0",
+    "serialize-javascript": "^7.0.5",
+    "minimatch": "^9.0.5"
   },
   "engines": {
     "node": "^18 || ^20 || ^22 || ^24",
