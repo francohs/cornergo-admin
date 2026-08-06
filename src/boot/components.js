@@ -1,6 +1,6 @@
-import { boot } from 'quasar/wrappers'
+import { defineBoot } from '#q-app/wrappers'
 
-export default boot(({ app }) => {
+export default defineBoot(({ app }) => {
   const components = import.meta.globEager('../components/**/*.vue')
   const getComponentName = new RegExp(/[\w-]+?(?=\.)/)
 

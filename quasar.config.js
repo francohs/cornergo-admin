@@ -8,10 +8,10 @@
 // Configuration for your app
 // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js
 
-const { configure } = require('quasar/wrappers')
-const path = require('path')
+import { defineConfig } from '#q-app/wrappers'
+import { fileURLToPath } from 'node:url'
 
-module.exports = configure(function (ctx) {
+export default defineConfig(function (ctx) {
   return {
     // https://v2.quasar.dev/quasar-cli/prefetch-feature
     // preFetch: true,
@@ -43,7 +43,7 @@ module.exports = configure(function (ctx) {
     build: {
       target: {
         browser: ['es2019', 'edge88', 'firefox78', 'chrome87', 'safari13.1'],
-        node: 'node16'
+        node: 'node20'
       },
 
       vueRouterMode: 'history', // available values: 'hash', 'history'
@@ -70,9 +70,9 @@ module.exports = configure(function (ctx) {
         viteConf.resolve.alias = {
           ...viteConf.resolve.alias,
 
-          stores: path.resolve(__dirname, './src/stores'),
-          router: path.resolve(__dirname, './src/router'),
-          tools: path.resolve(__dirname, './src/tools')
+          stores: fileURLToPath(new URL('./src/stores', import.meta.url)),
+          router: fileURLToPath(new URL('./src/router', import.meta.url)),
+          tools: fileURLToPath(new URL('./src/tools', import.meta.url))
         }
       }
       // viteVuePluginOptions: {},

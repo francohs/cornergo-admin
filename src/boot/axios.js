@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { LocalStorage } from 'quasar'
 import notify from 'tools/notify'
-import { boot } from 'quasar/wrappers'
+import { defineBoot } from '#q-app/wrappers'
 import { useAuth } from '../stores/auth'
 
 // const baseURL = 'http://localhost:3015'
@@ -20,7 +20,7 @@ const ServerErrors = {
 
 const AuthErrors = ['Unauthorized', 'AuthTokenIncorrect', 'AuthTokenMissing']
 
-export default boot(({ router, store }) => {
+export default defineBoot(({ router, store }) => {
   api.interceptors.response.use(
     function (response) {
       return response

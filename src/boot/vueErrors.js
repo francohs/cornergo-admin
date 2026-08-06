@@ -1,6 +1,6 @@
-import { boot } from 'quasar/wrappers'
+import { defineBoot } from '#q-app/wrappers'
 
-export default boot(({ app }) => {
+export default defineBoot(({ app }) => {
   app.config.errorHandler = (error, vm, info) => {
     console.error(`InfoError: ${info}`)
     console.error(error)
