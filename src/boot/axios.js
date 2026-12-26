@@ -1,14 +1,14 @@
 import axios from 'axios'
 import { LocalStorage } from 'quasar'
 import notify from 'tools/notify'
-import { defineBoot } from '#q-app/wrappers'
+import { defineBoot } from '@quasar/app-vite'
 import { useAuth } from '../stores/auth'
 
 // const baseURL = 'http://localhost:3015'
-// if (process.env.NODE_ENV == 'production') {
+// if (import.meta.env.QUASAR_PROD) {
 //   baseURL = 'https://cornergo-api.herokuapp.com'
 // }
-const api = axios.create({ baseURL: process.env.BASE_URL })
+const api = axios.create({ baseURL: import.meta.env.API_URL })
 
 const ServerErrors = {
   NotFound: 'El usuario no existe',

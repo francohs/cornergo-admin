@@ -6,48 +6,48 @@ Web administration application built with Quasar Framework (Vue 3 + Vite) to man
 
 - **Vue 3** with **Quasar 2** (CLI Vite)
 - **Pinia** for global state
-- **Vue Router 4** (history mode)
+- **Vue Router 5** (history mode)
 - **Axios** for HTTP and **socket.io-client** for real-time
 - **Chart.js** and **jsPDF** for visualization and reports
 
 ### Requirements
 
-- Node.js ^18 or ^20
-- Yarn >= 1.21 (uses Yarn 1.x)
+- Node.js 22.24+ (22.x) or 24.x
+- npm 10+
 
 ### Scripts
 
-- `yarn dev`: starts Quasar development server
-- `yarn build`: generates production build in `dist/`
-- `yarn deploy`: deploys to Vercel (uses `@vercel/static-build`)
-- `yarn up`: updates dependencies to latest compatible version
-- `yarn icons`: generates PWA icons from `src/assets/icon.png`
+- `npm run dev`: starts Quasar development server
+- `npm run build`: generates production build in `dist/`
+- `npm run deploy`: deploys to Vercel (uses `@vercel/static-build`)
+- `npm run up`: updates dependencies to latest compatible version
+- `npm run icons`: generates PWA icons from `src/assets/icon.png`
 
 ### Environment Configuration
 
 The backend base URL is defined in `quasar.config.js`:
 
-- Development: `BASE_URL = http://localhost:3015`
-- Production: `BASE_URL = https://cornergo-api.herokuapp.com`
+- Development: `API_URL = http://192.168.2.189:3015`
+- Production: `API_URL = https://cornergo-api.herokuapp.com`
 
-This is injected into `process.env.BASE_URL` and used by `src/boot/axios.js` and `src/boot/socket.js`.
+This is injected into `import.meta.env.API_URL` and used by `src/boot/axios.js` and `src/boot/socket.js`.
 
 ### Development Execution
 
 1. Install dependencies
    ```bash
-   yarn
+   npm ci
    ```
 2. Start local environment
    ```bash
-   yarn dev
+   npm run dev
    ```
-3. Backend expected at `http://localhost:3015` (configurable from `quasar.config.js`).
+3. Backend expected at `http://192.168.2.189:3015` (configurable from `quasar.config.js`).
 
 ### Production Build
 
 ```bash
-yarn build
+npm run build
 ```
 
 Output in `dist/` (configured via `quasar.config.js`).
@@ -62,7 +62,7 @@ The `vercel.json` file uses `@vercel/static-build` reading `package.json` and se
 Manual deployment:
 
 ```bash
-yarn deploy
+npm run deploy
 ```
 
 ### Main Structure
@@ -70,7 +70,7 @@ yarn deploy
 - `src/boot/`: Quasar startup files
   - `vueErrors.js`: global Vue error handler
   - `axios.js`: Axios instance, interceptors and Bearer token
-  - `socket.js`: `socket.io` client with `process.env.BASE_URL`
+  - `socket.js`: `socket.io` client with `import.meta.env.API_URL`
   - `pinia.js`: Pinia registration (if used)
 - `src/router/`
   - `routes.js`: main layout and pages; applies auth/admin metadata
@@ -107,7 +107,7 @@ Names and paths are generated with the convention described in Structure.
 
 - `tools/notify.js`: `info|positive|warning|negative` helpers
 - `boot/axios.js`: `api` and `addBererToken(token)` to set header
-- `boot/socket.js`: `io` from `socket.io-client` pointing to `BASE_URL`
+- `boot/socket.js`: `io` from `socket.io-client` pointing to `API_URL`
 
 ### Main Modules (pages)
 
@@ -117,9 +117,9 @@ Names and paths are generated with the convention described in Structure.
 
 ### Conventions and Tips
 
-- Use Yarn 1.x (not `npm install`)
-- If you change the backend URL, modify `quasar.config.js` (`build.env.BASE_URL`)
-- For PWA icons, run `yarn icons` after changing `src/assets/icon.png`
+- Use `npm ci` for locked installs
+- If you change the backend URL, modify `quasar.config.js` (`build.defineEnv.API_URL`)
+- For PWA icons, run `npm run icons` after changing `src/assets/icon.png`
 
 ### Troubleshooting
 

@@ -1,4 +1,4 @@
-import { defineBoot } from '#q-app/wrappers'
+import { defineBoot } from '@quasar/app-vite'
 
 export default defineBoot(({ app }) => {
   app.config.errorHandler = (error, vm, info) => {

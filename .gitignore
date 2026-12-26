@@ -31,3 +31,13 @@ yarn-error.log*
 .vercel
 yarn.lock
 pnpm-lock.yaml
+
+# Local credentials and tax documents
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.xml

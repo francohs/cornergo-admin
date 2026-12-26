@@ -8,8 +8,8 @@
 // Configuration for your app
 // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js
 
-import { defineConfig } from '#q-app/wrappers'
-import { fileURLToPath } from 'node:url'
+import { defineConfig } from '@quasar/app-vite'
+import path from 'node:path'
 
 export default defineConfig(function (ctx) {
   return {
@@ -55,8 +55,8 @@ export default defineConfig(function (ctx) {
 
       // publicPath: '/',
       // analyze: true,
-      env: {
-        BASE_URL: ctx.dev
+      defineEnv: {
+        API_URL: ctx.dev
           ? 'http://192.168.2.189:3015'
           : 'https://cornergo-api.herokuapp.com'
       },
@@ -66,14 +66,16 @@ export default defineConfig(function (ctx) {
       // polyfillModulePreload: true,
       distDir: ctx.mode.spa ? 'dist' : null,
 
-      extendViteConf(viteConf) {
-        viteConf.resolve.alias = {
-          ...viteConf.resolve.alias,
-
-          stores: fileURLToPath(new URL('./src/stores', import.meta.url)),
-          router: fileURLToPath(new URL('./src/router', import.meta.url)),
-          tools: fileURLToPath(new URL('./src/tools', import.meta.url))
-        }
+      alias: {
+        assets: path.resolve(import.meta.dirname, 'src/assets'),
+        src: path.resolve(import.meta.dirname, 'src'),
+        boot: path.resolve(import.meta.dirname, 'src/boot'),
+        components: path.resolve(import.meta.dirname, 'src/components'),
+        pages: path.resolve(import.meta.dirname, 'src/pages'),
+        layouts: path.resolve(import.meta.dirname, 'src/layouts'),
+        stores: path.resolve(import.meta.dirname, 'src/stores'),
+        router: path.resolve(import.meta.dirname, 'src/router'),
+        tools: path.resolve(import.meta.dirname, 'src/tools')
       }
       // viteVuePluginOptions: {},
 

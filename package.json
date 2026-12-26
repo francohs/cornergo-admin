@@ -1,13 +1,13 @@
 {
   "name": "cornergo-admin",
   "version": "0.0.1",
-  "description": "Software de Administraci\u00f3n para CornerGO",
+  "description": "Software de Administración para CornerGO",
   "productName": "CornerGO Admin",
   "author": "Franco <franco@gmail.com>",
   "private": true,
   "scripts": {
     "dev": "quasar dev",
-    "up": "yarn upgrade --latest",
+    "up": "npm update",
     "icons": "icongenie generate -i ./src/assets/icon.png",
     "build": "quasar build",
     "deploy": "vercel"
@@ -18,29 +18,19 @@
     "chart.js": "^4.4.0",
     "jspdf": "^4.2.1",
     "moment": "^2.29.4",
-    "pinia": "^2.1.6",
-    "quasar": "^2.24.0",
+    "pinia": "^3.0.4",
+    "quasar": "^2.37.0",
     "socket.io-client": "^4.7.2",
     "vue": "^3.3.4",
-    "vue-router": "^4.2.4"
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
-    "@quasar/app-vite": "~2.4.1",
+    "@quasar/app-vite": "^3.11.0",
     "autoprefixer": "^10.4.15"
   },
-  "resolutions": {
-    "postcss": "^8.5.18",
-    "ws": "^8.21.0",
-    "serialize-javascript": "^7.0.5",
-    "minimatch": "^9.0.5",
-    "nanoid": "^3.3.18",
-    "node-forge": "^1.4.4"
-  },
   "engines": {
-    "node": "^18 || ^20 || ^22 || ^24",
-    "npm": ">= 6.13.4",
-    "yarn": ">= 1.21.1"
+    "node": "^22.24.0 || ^24.0.0"
   },
-  "packageManager": "yarn@1.22.15",
+  "packageManager": "npm@10.9.9",
   "type": "module"
 }
