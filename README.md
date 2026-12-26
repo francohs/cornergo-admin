@@ -1,6 +1,25 @@
-## CornerGO Admin
+# CornerGO Admin
 
-Web administration application built with Quasar Framework (Vue 3 + Vite) to manage CornerGO modules: clients, sales, inventory, electronic documents, products, providers, etc.
+CornerGO Admin is the web application staff used to manage a Chilean grocery store. It brings sales, inventory and purchasing into one place so staff can decide what to reorder and check deliveries against supplier invoices.
+
+## From sales to a supplier order
+
+1. A buyer opens the [orders page](src/pages/orders/docs.vue) and selects a supplier.
+2. The [orders store](src/stores/orders.js) requests a proposed order from CornerGO API. The API uses recent sales, stock counts and supplier pack sizes to calculate quantities.
+3. When the API publishes a `providerUpdate` event, the orders page updates the supplier information. Another employee can see the change without reloading the page.
+4. When goods arrive, staff can review the [incoming tax documents](src/pages/receiveddtes/docs.vue). This view listens for `receiveDte` events.
+
+## How the frontend works
+
+```mermaid
+flowchart LR
+  Page[Vue page] --> Store[Pinia store] -->|Axios| API[CornerGO API]
+  API -->|Socket.IO| Page
+```
+
+The [router](src/router/loader.js) builds lazy-loaded routes from file names. For example, `orders/docs.vue` provides the list view and `orders/doc.vue` provides the detail view. This convention lets each retail module keep its pages together.
+
+## Developer guide
 
 ### Technologies
 
@@ -27,8 +46,7 @@ Web administration application built with Quasar Framework (Vue 3 + Vite) to man
 
 The backend base URL is defined in `quasar.config.js`:
 
-- Development: `API_URL = http://192.168.2.189:3015`
-- Production: `API_URL = https://cornergo-api.herokuapp.com`
+Set `build.defineEnv.API_URL` to a development instance of CornerGO API before running the application. The existing URLs refer to the original deployment. A working login requires a database with a user account. This repository does not include demo accounts or sample data.
 
 This is injected into `import.meta.env.API_URL` and used by `src/boot/axios.js` and `src/boot/socket.js`.
 
@@ -42,7 +60,7 @@ This is injected into `import.meta.env.API_URL` and used by `src/boot/axios.js` 
    ```bash
    npm run dev
    ```
-3. Backend expected at `http://192.168.2.189:3015` (configurable from `quasar.config.js`).
+3. For a local API using the default port, set the development URL to `http://localhost:3015`.
 
 ### Production Build
 
