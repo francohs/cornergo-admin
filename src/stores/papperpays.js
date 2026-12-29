@@ -2,9 +2,7 @@ import { api } from 'boot/axios'
 import { defineStore } from 'pinia'
 import { baseState, baseGetters, baseActions } from './base'
 
-export const usePapperPays = defineStore({
-  id: 'papperpays',
-
+export const usePapperPays = defineStore('papperpays', {
   state: () => ({
     ...baseState()
   }),

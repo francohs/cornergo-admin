@@ -3,9 +3,7 @@ import { defineStore } from 'pinia'
 import { baseState, baseGetters, baseActions } from './base'
 import notify from 'tools/notify'
 
-export const useTransfers = defineStore({
-  id: 'transfers',
-
+export const useTransfers = defineStore('transfers', {
   state: () => ({
     ...baseState(),
     matching: false

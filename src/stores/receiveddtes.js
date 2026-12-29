@@ -4,9 +4,7 @@ import { tableState } from './base/state'
 import { api } from 'boot/axios'
 import notify from 'tools/notify'
 
-export const useReceivedDtes = defineStore({
-  id: 'receiveddtes',
-
+export const useReceivedDtes = defineStore('receiveddtes', {
   state: () => ({
     ...baseState(),
     receivedDtesTable: tableState('receivedDtesTable', {

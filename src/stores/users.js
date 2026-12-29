@@ -3,9 +3,7 @@ import { baseState, baseGetters, baseActions } from './base'
 import { api } from 'src/boot/axios'
 import notify from 'src/tools/notify'
 
-export const useUsers = defineStore({
-  id: 'users',
-
+export const useUsers = defineStore('users', {
   state: () => ({
     ...baseState()
   }),
