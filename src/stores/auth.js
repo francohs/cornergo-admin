@@ -4,9 +4,7 @@ import { axios, api, addBererToken } from 'src/boot/axios'
 import { useCompanies } from 'stores/companies'
 import notify from 'tools/notify'
 
-export const useAuth = defineStore({
-  id: 'auth',
-
+export const useAuth = defineStore('auth', {
   state: () => ({
     credentials: {
       username: '',

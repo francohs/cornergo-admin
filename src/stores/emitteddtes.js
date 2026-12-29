@@ -3,9 +3,7 @@ import { baseState, baseGetters, baseActions } from './base'
 import { tableState } from './base/state'
 import { api } from 'boot/axios'
 
-export const useEmittedDtes = defineStore({
-  id: 'emitteddtes',
-
+export const useEmittedDtes = defineStore('emitteddtes', {
   state: () => ({
     ...baseState(),
     emittedDtesTable: tableState('emittedDtesTable', {

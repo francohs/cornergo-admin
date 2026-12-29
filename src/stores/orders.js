@@ -3,9 +3,7 @@ import notify from 'tools/notify'
 import { defineStore } from 'pinia'
 import { baseState, baseGetters, baseActions } from './base'
 
-export const useOrders = defineStore({
-  id: 'orders',
-
+export const useOrders = defineStore('orders', {
   state: () => ({
     ...baseState(),
     doc: { order: [] }

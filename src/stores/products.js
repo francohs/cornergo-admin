@@ -2,9 +2,7 @@ import { defineStore } from 'pinia'
 import { baseState, baseGetters, baseActions } from './base'
 import { tableState } from './base/state'
 
-export const useProducts = defineStore({
-  id: 'products',
-
+export const useProducts = defineStore('products', {
   state: () => ({
     ...baseState(),
     productsTable: tableState('productsTable', {
